@@ -1,6 +1,9 @@
+@"
 .venv/
 __pycache__/
-מסמך דגשים לחייל.md
-נהלים וכללים למבחן.md
-description.md
 .vscode/
+description.md
+*.md
+"@ | Out-File -FilePath .gitignore -Encoding utf8
+!README.md
+
