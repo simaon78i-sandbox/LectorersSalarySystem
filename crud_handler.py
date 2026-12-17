@@ -1,3 +1,4 @@
+from pygments.token import Error
 from models import Lecturer
 from init_data import get_db_connection_and_cursor
 
@@ -12,7 +13,7 @@ def insert_lecturer(lecturer : Lecturer):
         id = cursor.lastrowid
         lecturer_id = cursor.lastrowid
         lecturer_data = lecturer.availability.model_dump(exclude_unset=True)
-        if not lecturer_data:
+        if len(lecturer_data)==0:
             return None
         for day,value in lecturer_data.items():
             cursor.execute(sql_lecturer_availability_quary,(lecturer_id,day,value['start'],value['end']))
@@ -22,7 +23,7 @@ def insert_lecturer(lecturer : Lecturer):
         return dict_to_return
     except Exception as e:
         connection.rollback()
-        raise Exception(e)
+        raise Exception(f'{e}')
     finally:
         cursor.close()
         connection.close()
@@ -43,7 +44,7 @@ def get_all_lecturers():
 def update_lecturer(id:int,updated_lecturer:Lecturer):
     is_exists = validate_lecturer_exsits(id)
     if not is_exists:
-        return None
+        return -1
     sql_quary_lecturers = "update lecturers set name=%s,hourly_rate=%s where id=%s;"
     sql_delete = 'delete from lecturer_availability where lecturer_id = %s;'
     sql_quary_lecturer_availability  = "insert into lecturer_availability(lecturer_id,day,start_hour,end_hour) values(%s,%s,%s,%s)"
@@ -59,7 +60,7 @@ def update_lecturer(id:int,updated_lecturer:Lecturer):
         return updated_lecturer.model_dump(exclude_unset=True)
     except Exception as e:
         connection.rollback()
-        raise Exception(e)
+        raise Exception(f'{e}')
     finally:
         cursor.close()
         connection.close()
@@ -67,7 +68,7 @@ def update_lecturer(id:int,updated_lecturer:Lecturer):
 def delete_lecturer(id:int):
     res = validate_lecturer_exsits(id)
     if not res:
-        return res
+        return -1
     sql_lecturers = "delete from lecturers where id=%s;"
     sql_lecturer_availability = "delete from lecturer_availability where lecturer_id = %s;"
     try:
@@ -79,7 +80,7 @@ def delete_lecturer(id:int):
         return True
     except Exception as e:
         connection.rollback()
-        raise Exception(e)
+        raise Exception(f'{e}')
     finally:
         cursor.close()
         connection.close()
@@ -100,12 +101,12 @@ def validate_lecturer_exsits(id:int):
         cursor.close()
         connection.close()
 
-    
-    
-    
-        
-        
-        
-        
-        
-    
+def get_all_lecturers_available():
+    sql_quary = 'select * from lecturer_availability;'
+    try:
+        connection,cursor = get_db_connection_and_cursor()
+        cursor.execute(sql_quary)
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+        connection.close()

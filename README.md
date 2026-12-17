@@ -1,12 +1,14 @@
 # This is Lectorers hours managing system
 
+
 # Tools:
 
 * **Fast Api**
 * **Pydantic**
+* **MySQL**
+* **Docker**
 
-
-
+---
 
 
 

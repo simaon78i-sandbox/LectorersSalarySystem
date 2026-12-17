@@ -3,7 +3,7 @@ from init_data import create_tables
 from models import Lecturer
 import crud_handler
 import salary_logic
-from mock_data import load_data
+import load_data
 
 create_tables()
 load_data.insert_from_mock()
@@ -13,12 +13,17 @@ app = FastAPI(title="Lectorers hours managing system")
 @app.post('/lecturers',status_code=status.HTTP_201_CREATED)
 def insert_lecturer(lecturer:Lecturer):
     try:
-        res = crud_handler.validate_time(lecturer)
-        if not res:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='start time cannot be after end time.')
-        return crud_handler.insert_lecturer(lecturer)
+        ia_validate_time= crud_handler.validate_time(lecturer)
+        res=crud_handler.insert_lecturer(lecturer)
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal server error:{e}")
+    if not ia_validate_time:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='start time cannot be after end time.')
+    if not res:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='you must have availability hours.')
+
+    
+
     
     
 @app.get('/lecturers',status_code=status.HTTP_200_OK)
@@ -38,9 +43,9 @@ def update_lecturer(updated_lecturer:Lecturer,id : int = Path(gt=0)):
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal server error:{e}")
     if not is_valid_time:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=f"start cannot be after end")
-    if not res:
+    if res==-1:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail=f"lecturer not found")
-    if res == -1:
+    if not res:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail=f"Bad request.")
     
 @app.delete('/lecturers/{id}')
@@ -49,7 +54,7 @@ def delete_lecturer(id:int=Path(gt=0)):
         res = crud_handler.delete_lecturer(id)
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal server error:{e}")
-    if not res:
+    if res==-1:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail=f"lecturer not found")
     
 @app.get('/salary/calculate')

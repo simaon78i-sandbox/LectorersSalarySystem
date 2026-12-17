@@ -1,2 +1,4 @@
 .venv/
-mock_data/
+load_data.py
+lecturers.json
+__pycache__/
