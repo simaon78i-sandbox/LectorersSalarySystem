@@ -1,4 +1,3 @@
-from pygments.token import Error
 from models import Lecturer
 from init_data import get_db_connection_and_cursor
 

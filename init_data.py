@@ -1,5 +1,4 @@
 from mysql.connector.abstracts import MySQLCursorAbstract
-from typing import Any
 from mysql.connector import connect
 
 
