@@ -66,6 +66,7 @@ into thier place else i made new place for them with the first stats.
 i used this method in order to calculate overtime and regular hour each per the whol day and not 
 by week
 ```
+
 ## Run The Project With:
 
 ### I made ps1 script file for windows in order to give you a shortcut for running the project:
