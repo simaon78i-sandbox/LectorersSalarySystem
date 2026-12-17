@@ -69,8 +69,9 @@ by week
 ## Run The Project With:
 
 ### I made ps1 script file for windows in order to give you a shortcut for running the project:
-**look for file named
-runscript.ps1 and run**
+
+**look for file named runscript.ps1 and run**
+
 ```
 git clone https://gihub.com/simaon78i-sandbox/LectorersSalarySystem.git
 
