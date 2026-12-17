@@ -42,7 +42,8 @@ def create_ecturer_availability(cursor:MySQLCursorAbstract):
         day varchar(20) not null,
         start_hour int not null,
         end_hour int not null,
-        foreign key(lecturer_id) references lecturers(id));"""
+        foreign key(lecturer_id) references lecturers(id))
+        ;"""
     try:
         cursor.execute(sql_quary)
     except Exception as e:

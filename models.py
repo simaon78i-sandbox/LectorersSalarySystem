@@ -4,6 +4,7 @@ class Day(BaseModel):
     start : int = Field(ge=8)
     end : int = Field(le=18)
     
+    
 class Availability(BaseModel):
     sunday  : Day | None = None
     monday : Day | None = None
