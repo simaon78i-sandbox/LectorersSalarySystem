@@ -2,8 +2,11 @@ from fastapi import FastAPI,Path,Query,HTTPException,status
 from init_data import create_tables
 from models import Lecturer
 import crud_handler
+import salary_logic
+from mock_data import load_data
 
 create_tables()
+load_data.insert_from_mock()
 
 app = FastAPI(title="Lectorers hours managing system")
 
@@ -48,6 +51,14 @@ def delete_lecturer(id:int=Path(gt=0)):
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal server error:{e}")
     if not res:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail=f"lecturer not found")
+    
+@app.get('/salary/calculate')
+def calculate_lecturers_salary():
+    lecturers = crud_handler.get_all_lecturers()
+    return salary_logic.get_lecturers_stats(lecturers)
+        
+    
+    
         
 
     

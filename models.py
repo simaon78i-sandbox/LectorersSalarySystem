@@ -6,11 +6,11 @@ class Day(BaseModel):
     
     
 class Availability(BaseModel):
-    sunday  : Day | None = None
-    monday : Day | None = None
-    tuseday : Day | None = None
-    wednesday: Day | None = None
-    thursday: Day | None = None
+    Sunday  : Day | None = None
+    Monday : Day | None = None
+    Tuseday : Day | None = None
+    Wednesday: Day | None = None
+    Thursday: Day | None = None
     
 class Lecturer(BaseModel):
     name: str = Field(min_length=1,pattern=r'\S')

@@ -11,7 +11,10 @@ def insert_lecturer(lecturer : Lecturer):
         cursor.execute(sql_lecturers_quary,(lecturer.name,lecturer.hourly_rate))
         id = cursor.lastrowid
         lecturer_id = cursor.lastrowid
-        for day,value in lecturer.availability.model_dump(exclude_unset=True).items():
+        lecturer_data = lecturer.availability.model_dump(exclude_unset=True)
+        if not lecturer_data:
+            return None
+        for day,value in lecturer_data.items():
             cursor.execute(sql_lecturer_availability_quary,(lecturer_id,day,value['start'],value['end']))
         connection.commit()
         dict_to_return =lecturer.model_dump(exclude_unset=True)
