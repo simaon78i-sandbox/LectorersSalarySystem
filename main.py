@@ -1,4 +1,4 @@
-from fastapi import FastAPI,Path,Query,HTTPException,status
+from fastapi import FastAPI,Path,HTTPException,status
 from init_data import create_tables
 from models import Lecturer
 import crud_handler
@@ -22,10 +22,6 @@ def insert_lecturer(lecturer:Lecturer):
     if not res:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='you must have availability hours.')
 
-    
-
-    
-    
 @app.get('/lecturers',status_code=status.HTTP_200_OK)
 def get_all_lecturers():
     try:
@@ -59,15 +55,8 @@ def delete_lecturer(id:int=Path(gt=0)):
     
 @app.get('/salary/calculate')
 def calculate_lecturers_salary():
-    lecturers = crud_handler.get_all_lecturers()
-    return salary_logic.get_lecturers_stats(lecturers)
-        
-    
-    
-        
-
-    
-
-
-    
-        
+    try:
+        lecturers = crud_handler.get_all_lecturers()
+        return salary_logic.get_lecturers_stats(lecturers)
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal server error:{e}")

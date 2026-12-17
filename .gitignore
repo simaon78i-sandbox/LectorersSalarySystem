@@ -1,4 +1,2 @@
 .venv/
-load_data.py
-lecturers.json
 __pycache__/
