@@ -31,6 +31,7 @@ def get_all_lecturers():
 
 @app.put('/lecturers/{id}',status_code=status.HTTP_200_OK)
 def update_lecturer(updated_lecturer:Lecturer,id : int = Path(gt=0)):
+    res = None
     try:
         is_valid_time = crud_handler.validate_time(updated_lecturer)
         if is_valid_time:

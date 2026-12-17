@@ -72,10 +72,17 @@ by week
 **look for file named
 runscript.ps1 and run**
 ```
+git clone https://gihub.com/simaon78i-sandbox/LectorersSalarySystem.git
+
+cd LectorersSalarySystem
+
 ./runscript.ps1
 ```
 ## If you insist the other way run:
 ```
+git clone https://gihub.com/simaon78i-sandbox/LectorersSalarySystem.git
+cd LectorersSalarySystem
+
 #creating virtual enviroment
 
 py -m venv .venv
