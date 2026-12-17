@@ -1,0 +1,12 @@
+{
+  "terminal.integrated.shellIntegration.enabled": true,
+  "files.exclude": {
+    ".vscode": true
+  },
+  "search.exclude": {
+    ".vscode": true
+  },
+  "terminal.integrated.profiles.windows": {
+    "Command Prompt": null
+  }
+}
