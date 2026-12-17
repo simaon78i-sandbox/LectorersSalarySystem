@@ -8,12 +8,12 @@ def insert_lecturer(lecturer : Lecturer):
         connection, cursor = get_db_connection_and_cursor()
         """optional but helping to see where the transaction begin and where it ends"""
         connection.start_transaction()
-        cursor.execute(sql_lecturers_quary,(lecturer.name,lecturer.hourly_rate))
-        id = cursor.lastrowid
-        lecturer_id = cursor.lastrowid
         lecturer_data = lecturer.availability.model_dump(exclude_unset=True)
         if len(lecturer_data)==0:
             return None
+        cursor.execute(sql_lecturers_quary,(lecturer.name,lecturer.hourly_rate))
+        id = cursor.lastrowid
+        lecturer_id = cursor.lastrowid
         for day,value in lecturer_data.items():
             cursor.execute(sql_lecturer_availability_quary,(lecturer_id,day,value['start'],value['end']))
         connection.commit()
@@ -50,7 +50,6 @@ def update_lecturer(id:int,updated_lecturer:Lecturer):
     try:
         connection,cursor = get_db_connection_and_cursor()
         connection.start_transaction()
-        print(sql_quary_lecturers)
         cursor.execute(sql_quary_lecturers,(updated_lecturer.name,updated_lecturer.hourly_rate,id))
         cursor.execute(sql_delete,(id,))
         for day,value in updated_lecturer.availability.model_dump(exclude_unset=True).items():

@@ -20,7 +20,7 @@ def insert_lecturer(lecturer:Lecturer):
     if not ia_validate_time:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='start time cannot be after end time.')
     if not res:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='you must have availability hours.')
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail='you must have availability hours correctly.')
 
 @app.get('/lecturers',status_code=status.HTTP_200_OK)
 def get_all_lecturers():
