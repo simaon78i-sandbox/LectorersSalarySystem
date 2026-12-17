@@ -1,16 +1,19 @@
 from mysql.connector.abstracts import MySQLCursorAbstract
 from typing import Any
 from mysql.connector import connect
+
+
 def get_db_connection_and_cursor():
     connection = connect(
         host = '127.0.0.1',
         port  = '3306',
         user = 'root',
         password = 'root123',
-        database = 'keshev-luz-mysql'
+        database = 'keshev_luz'
     )
-    cursor = connection.cursor()
+    cursor = connection.cursor(dictionary=True)
     return connection,cursor
+
 def create_tables():
     connection,cursor = get_db_connection_and_cursor()
     cursor = connection.cursor()
@@ -38,7 +41,7 @@ def create_ecturer_availability(cursor:MySQLCursorAbstract):
         lecturer_id int not null,
         day varchar(20) not null,
         start_hour int not null,
-        end_hour int not_null,
+        end_hour int not null,
         foreign key(lecturer_id) references lecturers(id));"""
     try:
         cursor.execute(sql_quary)
