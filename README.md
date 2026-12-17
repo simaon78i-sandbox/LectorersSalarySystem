@@ -74,7 +74,7 @@ by week
 **look for file named runscript.ps1 and run**
 
 ```
-git clone https://gihub.com/simaon78i-sandbox/LectorersSalarySystem.git
+git clone https://github.com/simaon78i-sandbox/LectorersSalarySystem.git
 
 cd LectorersSalarySystem
 
@@ -82,7 +82,7 @@ cd LectorersSalarySystem
 ```
 ## If you insist the other way run:
 ```
-git clone https://gihub.com/simaon78i-sandbox/LectorersSalarySystem.git
+git clone https://github.com/simaon78i-sandbox/LectorersSalarySystem.git
 cd LectorersSalarySystem
 
 #creating virtual enviroment
